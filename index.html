@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSafe — Interactive Cybersecurity Learning (M3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navigasi Utama -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('beranda')">
+        <span class="brand-logo">🛡️</span>
+        <span class="brand-name">CyberSafe</span>
+        <span class="brand-badge">M3 Prototype</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-screen="beranda" onclick="navigateTo('beranda')">Beranda</button>
+        <button class="nav-btn" data-screen="simulator" onclick="navigateTo('simulator')">Simulator</button>
+        <button class="nav-btn" data-screen="password" onclick="navigateTo('password')">Password Checker</button>
+        <button class="nav-btn" data-screen="pencapaian" onclick="navigateTo('pencapaian')">Pencapaian</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LAYAR 1: BERANDA -->
+    <section id="screen-beranda" class="screen active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="pill-tag">MODUL EDUKASI DIGITAL</span>
+          <h1>Belajar Keamanan Siber Secara Interaktif & Praktis</h1>
+          <p>
+            Tingkatkan kesadaran keamanan digital dengan simulasi serangan nyata,
+            pengecekan kekuatan kata sandi, dan lencana pencapaian.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="startSimulator()">Mulai Phishing Simulator →</button>
+            <button class="btn btn-outline" onclick="navigateTo('password')">Uji Password Checker</button>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <div class="shield-illustration">
+            <div class="shield-core">🔒</div>
+            <p class="shield-caption">Perlindungan Digital Aktif</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Pilih Fitur Pembelajaran</h2>
+      <div class="feature-grid">
+        <div class="feature-card" onclick="alert('Cabang Materi disiapkan pada Milestone 4 (Alpha).')">
+          <span class="feature-num">FITUR 01</span>
+          <h3>Materi</h3>
+          <p>Modul pembelajaran dasar keamanan digital dengan contoh kasus singkat.</p>
+          <span class="feature-link">Segera di M4 →</span>
+        </div>
+
+        <div class="feature-card highlight-card" onclick="startSimulator()">
+          <span class="feature-num">FITUR 02 • AKTIF M3</span>
+          <h3>Phishing Simulator</h3>
+          <p>Simulasi deteksi email phishing vs asli lengkap dengan penjelasan.</p>
+          <span class="feature-link">Mulai Simulasi →</span>
+        </div>
+
+        <div class="feature-card" onclick="alert('Cabang Kuis disiapkan pada Milestone 4 (Alpha).')">
+          <span class="feature-num">FITUR 03</span>
+          <h3>Kuis</h3>
+          <p>Uji pemahaman keamanan siber dengan soal pilihan ganda interaktif.</p>
+          <span class="feature-link">Segera di M4 →</span>
+        </div>
+
+        <div class="feature-card highlight-card" onclick="navigateTo('password')">
+          <span class="feature-num">FITUR 04 • ANIMASI M3</span>
+          <h3>Password Checker</h3>
+          <p>Cek kekuatan kata sandi secara lokal di browser dengan bar animasi.</p>
+          <span class="feature-link">Cek Password →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: PHISHING SIMULATOR -->
+    <section id="screen-simulator" class="screen">
+      <div class="sim-header">
+        <div>
+          <h2>Phishing Simulator <span class="sub-tag">CABANG INTI M3</span></h2>
+          <p id="sim-progress-text">Pesan 1 dari 5</p>
+        </div>
+        <div class="score-box">
+          <span>SKOR</span>
+          <strong id="sim-score">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="sim-progress-fill" class="progress-fill" style="width: 20%;"></div>
+      </div>
+
+      <!-- Kartu Email (Staging & Animasi Perpindahan Kartu) -->
+      <div class="card-stage">
+        <article id="email-card" class="email-card">
+          <div class="email-meta">
+            <div><strong>Pengirim:</strong> <span id="email-sender"></span></div>
+            <div><strong>Subjek:</strong> <span id="email-subject"></span></div>
+          </div>
+          <hr class="divider" />
+          <p id="email-body" class="email-body"></p>
+          <div class="email-link-box">
+            <span>🔗 Tautan dalam email:</span>
+            <code id="email-link"></code>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tombol Pilihan -->
+      <div id="sim-choices" class="choice-row">
+        <button class="btn btn-danger" onclick="submitAnswer(true)">🚨 Ini Phishing</button>
+        <button class="btn btn-safe" onclick="submitAnswer(false)">✅ Ini Asli</button>
+      </div>
+
+      <!-- Umpan Balik Jawaban -->
+      <div id="sim-feedback" class="feedback-box hidden">
+        <h4 id="feedback-title"></h4>
+        <p id="feedback-desc"></p>
+        <p id="feedback-advice" class="feedback-advice"></p>
+        <div class="feedback-actions">
+          <button id="btn-next-email" class="btn btn-primary" onclick="nextEmail()">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR TAMBAHAN M3: PASSWORD CHECKER (ANIMASI UTAMA) -->
+    <section id="screen-password" class="screen">
+      <div class="pw-card">
+        <h2>Password Checker</h2>
+        <p class="pw-subtitle">
+          Ketik kata sandi untuk melihat animasi bar kekuatan (diproses 100% di browser).
+        </p>
+
+        <div class="pw-input-group">
+          <input
+            type="text"
+            id="pw-input"
+            placeholder="Ketik password untuk diuji..."
+            oninput="evaluatePassword(this.value)"
+            autocomplete="off"
+          />
+          <span id="pw-lock-icon" class="lock-icon">🔓</span>
+        </div>
+
+        <div class="pw-meter-row">
+          <div class="pw-bar-track">
+            <div id="pw-bar-fill" class="pw-bar-fill"></div>
+          </div>
+          <span id="pw-label" class="pw-label">Belum diisi</span>
+        </div>
+
+        <ul class="pw-checklist">
+          <li id="chk-len">⬜ Minimal 12 karakter</li>
+          <li id="chk-case">⬜ Huruf besar dan kecil</li>
+          <li id="chk-num">⬜ Mengandung angka</li>
+          <li id="chk-sym">⬜ Mengandung simbol (!@#$%^&*)</li>
+        </ul>
+
+        <div id="pw-strong-banner" class="pw-strong-banner hidden">
+          ✅ Password Kuat! Siap digunakan untuk melindungi akun.
+        </div>
+
+        <div class="pw-footer">
+          <button class="btn btn-outline" onclick="navigateTo('beranda')">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: HASIL DAN PENCAPAIAN -->
+    <section id="screen-pencapaian" class="screen">
+      <div class="result-banner">
+        <span class="pill-tag">HASIL & PENCAPAIAN</span>
+        <h2 id="final-score-text">Skor: 0/100</h2>
+        <p id="storage-status">Data disimpan otomatis ke localStorage browser.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong id="stat-correct">0</strong>
+          <span>Benar</span>
+        </div>
+        <div class="stat-box">
+          <strong id="stat-wrong">0</strong>
+          <span>Salah</span>
+        </div>
+        <div class="stat-box">
+          <strong id="stat-time">00:00</strong>
+          <span>Waktu</span>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>Lencana Pencapaian</h3>
+        <div class="badge-grid">
+          <div id="badge-first" class="badge-item locked">
+            <div class="badge-icon">🔒</div>
+            <strong>Langkah Pertama</strong>
+            <span class="badge-status">Terkunci</span>
+          </div>
+          <div id="badge-detective" class="badge-item locked">
+            <div class="badge-icon">🔒</div>
+            <strong>Detektif Phishing</strong>
+            <span class="badge-status">Terkunci</span>
+          </div>
+          <div id="badge-perfect" class="badge-item locked">
+            <div class="badge-icon">🔒</div>
+            <strong>Skor Sempurna</strong>
+            <span class="badge-status">Terkunci</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>Tips Keamanan</h3>
+        <ul class="tips-list">
+          <li>Selalu periksa alamat domain pengirim sebelum mengklik tautan pada email.</li>
+          <li>Aktifkan autentikasi dua faktor (2FA) pada seluruh akun penting.</li>
+          <li>Gunakan kombinasi minimal 12 karakter unik untuk setiap layanan digital.</li>
+        </ul>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-outline" onclick="startSimulator()">Ulangi Simulasi</button>
+        <button class="btn btn-primary" onclick="navigateTo('beranda')">Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    CyberSafe Milestone 3 • Kelompok Teknologi Multimedia UAD (2026)
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
